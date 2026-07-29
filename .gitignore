@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+backups/
+*.json
+logs/
+*.log
+.env
+*.env
+credentials*
+*token*
