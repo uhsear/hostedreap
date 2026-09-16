@@ -151,3 +151,10 @@ Built by [Asir Khan](https://www.linkedin.com/in/asir-khan-310317264/).
 ## License
 
 MIT.
+
+## Related
+
+Other single-file tools in this portfolio that pair with this one:
+
+- [restfake](https://github.com/uhsear/restfake) - a fake service to rehearse the delete against before you point it at a real one
+- [safe-republish](https://github.com/uhsear/safe-republish) - the same refusal applied to a truncate and append
