@@ -13,7 +13,7 @@ before you use this.** Most layers do not need a diff-delete.
 
 ```
 $ python hostedreap.py --self-test
-self-test OK: 125 assertions passed, 0 network calls, 0 credentials.
+self-test OK: 126 assertions passed, 0 network calls, 0 credentials.
 ```
 
 ## Requirements
@@ -24,6 +24,13 @@ If you export a token, no third-party package is needed at all. The `arcgis` pac
 only inside the sign-in function, guarded by `try/except ModuleNotFoundError`, and only when you
 pass `--username`. If it is missing the tool tells you to export a token or re-run with
 `"C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe"`.
+
+**Use a token when hostedreap runs as a scheduled task.** The `arcgis` package probes for ArcPy
+when it is imported. Under a non-interactive scheduled task the ArcGIS Pro licence may not be
+initialised, so that import dies before the tool reaches your portal. The token path never imports
+`arcgis`, so it avoids the problem. If a scheduled task must use `--username`, run it with a Python
+that has `arcgis` installed but not `arcpy`. The ArcGIS Pro Python above has `arcpy`, so it has the
+same problem there.
 
 ## Quick start
 

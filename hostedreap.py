@@ -598,6 +598,7 @@ def build_parser():
         description="Delete hosted feature layer rows that no longer exist in your source, backup first.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Dry run by default. Nothing is deleted without --apply.",
+        allow_abbrev=False,
     )
     parser.add_argument("--layer-url", help="https://.../FeatureServer/0")
     parser.add_argument("--key-field", help="field in the layer that joins to the source")
@@ -1238,6 +1239,12 @@ def self_test():
         finally:
             _HTTP = http_json
             os.environ.pop("HOSTEDREAP_FAKE_TOKEN", None)
+
+    # --- CLI ----------------------------------------------------------------------------
+    # With abbreviations on, "--ap" resolves to --apply and the tool would delete.
+    cli_ns, cli_extra = build_parser().parse_known_args(["--ap", "--layer-url", "x"])
+    ok(cli_ns.apply is False and "--ap" in cli_extra,
+       "a unique prefix of --apply (--ap) is refused, not expanded to --apply  <-- pinned defect")
 
     print("self-test OK: %d assertions passed, 0 network calls, 0 credentials." % ok.n)
     return EXIT_OK
