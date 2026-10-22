@@ -32,6 +32,28 @@ initialised, so that import dies before the tool reaches your portal. The token 
 that has `arcgis` installed but not `arcpy`. The ArcGIS Pro Python above has `arcpy`, so it has the
 same problem there.
 
+If the task can only use the ArcGIS Pro Python, block the ArcPy import before `arcgis` loads.
+When `import arcpy` raises `ImportError`, the `arcgis` package uses an engine that does not need
+ArcPy. hostedreap does not install this hook itself. Run it through a short wrapper instead:
+
+```python
+# run_hostedreap.py: block ArcPy, then run hostedreap with the same arguments
+import builtins, os, runpy
+
+os.environ.setdefault("ARCGIS_IO_ENGINE", "shapefile")
+real_import = builtins.__import__
+
+def guarded_import(name, *args, **kwargs):
+    if name.split(".")[0] in ("arcpy", "arcgisscripting"):
+        raise ImportError(name + " disabled for a hosted-only run")
+    return real_import(name, *args, **kwargs)
+
+builtins.__import__ = guarded_import
+runpy.run_path("hostedreap.py", run_name="__main__")
+```
+
+Use the hook only for runs that touch hosted layers. Any code that needs ArcPy fails under it.
+
 ## Quick start
 
 ```
